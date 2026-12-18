@@ -37,7 +37,13 @@ To run this project, you need the following software installed on your machine:
 
 1.  **Git:** For cloning the repository.
 2.  **Docker Desktop / Docker Engine:** (Required for macOS, Windows, or Linux).
-3.  **Docker Compose v2:** (Bundled with Docker Desktop, or install the plugin via `apt install docker-compose-plugin` on Linux — invoked as `docker compose`).
+3.  **Docker Compose:** Docker Desktop includes Compose. On Kali, install Docker Engine and standalone Compose with:
+
+    ```bash
+    sudo apt install -y docker.io docker-compose
+    ```
+
+    The build scripts support both standalone `docker-compose` and the Compose v2 plugin (`docker compose`).
 
 ---
 

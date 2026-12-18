@@ -12,15 +12,24 @@ set -euo pipefail
 # Always run from the folder this script lives in (where compose file is).
 cd "$(dirname "$0")"
 
-# Kali needs root for Docker, so always use sudo.
-DC="sudo docker compose"
+# Kali needs root for Docker, so always use sudo. Debian/Kali installs may
+# provide either the Compose v2 plugin or the standalone Compose executable.
+if sudo docker compose version >/dev/null 2>&1; then
+    DC=(sudo docker compose)
+elif sudo docker-compose version >/dev/null 2>&1; then
+    DC=(sudo docker-compose)
+else
+    echo "Error: Docker Compose is not installed." >&2
+    echo "Install the Docker Compose plugin (docker-compose-plugin) or docker-compose, then retry." >&2
+    exit 1
+fi
 
 echo "==> Building images and starting containers..."
-$DC up -d --build
+"${DC[@]}" up -d --build
 
 echo
 echo "==> Status:"
-$DC ps
+"${DC[@]}" ps
 
 cat <<'EOF'
 
